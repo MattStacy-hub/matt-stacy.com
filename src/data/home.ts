@@ -208,16 +208,9 @@ export const FAQ: readonly FaqItem[] = [
     link: { text: "expedition and athlete documentation", href: "/services/expedition-athlete-documentation" },
   },
   {
-    question: "Can I hire you to photograph my trek or climb in Peru?",
+    question: "How far in advance should I book a photographer or filmmaker in Peru?",
     answer:
-      "Yes. I will come along on your trek, climb or day trip in Peru and photograph it. That covers single-day trips such as Pallay Punchu, Inti Punku, Maras and Palcoyo, multi-day treks such as Ausangate, Salkantay, Huayhuash and Ahobamba, and guided ascents in the Cusco ranges and the Cordillera Blanca, where I join your rope team. You receive professionally edited, high-resolution images in a private online gallery, and video and drone coverage can be added where permitted. See adventure photography.",
-    link: { text: "adventure photography", href: "/services/adventure-photography" },
-  },
-  {
-    question: "Can you fly a drone in Peru, including at Machu Picchu and in national parks?",
-    answer:
-      "Yes, where it's permitted. I'm certified to fly in Peru with the Dirección General de Aeronáutica Civil (DGAC) and Part 107 certified, with 300+ hours of flight time. Drone flights are restricted at Machu Picchu and other archaeological sites, and inside national parks and other protected areas. Those flights need prior authorization from the Ministry of Culture or SERNANP, and it isn't always granted. Tell me where you want to fly and I'll tell you what's possible. See drone cinematography.",
-    link: { text: "drone cinematography", href: "/services/drone-cinematography" },
+      "For a personal trek, climb or day-trip shoot, get in touch at least two weeks ahead – the sooner, the more likely I will be available on your desired dates. My availability books up quickly for the months May to September. For brand productions, expeditions, larger projects and any work that needs a permit, contact me three months or more in advance. We need ample time to arrange permits, scout locations and organize local crew, depending on the size of the production.",
   },
   {
     question: "What is the best time of year to film or photograph in Peru?",
@@ -230,14 +223,21 @@ export const FAQ: readonly FaqItem[] = [
       "My clients include Stio, ALPS Mountaineering, Bozeman Ice Festival, Wyoming Ice Fest, Tushar Mountain Tours, Refugios Peru, Mace Movement Peru and Fitbanker, and my photography has been published in Backcountry Magazine.",
   },
   {
-    question: "How far in advance should I book a photographer or filmmaker in Peru?",
-    answer:
-      "For a personal trek, climb or day-trip shoot, get in touch at least two weeks ahead – the sooner, the more likely I will be available on your desired dates. My availability books up quickly for the months May to September. For brand productions, expeditions, larger projects and any work that needs a permit, contact me three months or more in advance. We need ample time to arrange permits, scout locations and organize local crew, depending on the size of the production.",
-  },
-  {
     question: "How do I start a project?",
     answer: `Use the Start a project button, or email ${CONTACT.email} with what you're making, where, and roughly when. I reply within two business days, or as soon as I'm back if I'm out on an expedition. From there we agree the brief and deliverables, then plan locations, logistics and crew before the shoot. I work in English and Spanish.`,
     link: { text: "Start a project", href: "/contact" },
+  },
+  {
+    question: "Can I hire you to photograph my trek or climb in Peru?",
+    answer:
+      "Yes. I will come along on your trek, climb or day trip in Peru and photograph it. That covers single-day trips such as Pallay Punchu, Inti Punku, Maras and Palcoyo, multi-day treks such as Ausangate, Salkantay, Huayhuash and Ahobamba, and guided ascents in the Cusco ranges and the Cordillera Blanca, where I join your rope team. You receive professionally edited, high-resolution images in a private online gallery, and video and drone coverage can be added where permitted. See adventure photography.",
+    link: { text: "adventure photography", href: "/services/adventure-photography" },
+  },
+  {
+    question: "Can you fly a drone in Peru, including at Machu Picchu and in national parks?",
+    answer:
+      "Yes, where it's permitted. I'm certified to fly in Peru with the Dirección General de Aeronáutica Civil (DGAC) and Part 107 certified, with 300+ hours of flight time. Drone flights are restricted at Machu Picchu and other archaeological sites, and inside national parks and other protected areas. Those flights need prior authorization from the Ministry of Culture or SERNANP, and it isn't always granted. Tell me where you want to fly and I'll tell you what's possible. See drone cinematography.",
+    link: { text: "drone cinematography", href: "/services/drone-cinematography" },
   },
 ];
 
