@@ -36,7 +36,7 @@ export const SERVICES: Service[] = [
       "Drone photos and video from the high Andes to the deep cloud forest shot on the latest professional DJI drones.",
     seoTitle: "Drone Cinematography in Peru",
     seoDescription:
-      "Drone photos and video in the Peruvian Andes for brand films, destinations and expeditions. I fly the latest professional DJI drones and I'm Part 107 certified.",
+      "Drone photos and video in the Peruvian Andes for brand films, destinations and expeditions. I fly the latest DJI drones and I'm Part 107 and DGAC certified.",
     comingSoon: false,
   },
   {

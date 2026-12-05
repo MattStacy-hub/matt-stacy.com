@@ -187,27 +187,56 @@ export const FAQ: readonly FaqItem[] = [
   {
     question: "Can you arrange filming permits and local crew in Peru?",
     answer:
-      "Yes. I arrange permits for protected areas and heritage sites, and work with guides, porters and drivers I know well.",
+      "Yes. I arrange filming permits in Peru for protected areas and heritage sites: SERNANP authorization for national parks and other protected areas, and Ministry of Culture permission for archaeological sites. I also can assemble local crews, with guides, porters, drivers and assistants I work with regularly. Location scouting, transport, lodging and meals can be covered too. See brand and commercial production.",
+    link: { text: "brand and commercial production", href: "/services/brand-commercial" },
   },
   {
     question: "Where are you based?",
     answer:
-      "Cusco, Peru (UTC−5). I work across Peru and travel for projects anywhere rugged and beautiful.",
+      "I'm based in Cusco, Peru (UTC−5), close to the Sacred Valley, Machu Picchu and the Cordillera Vilcanota. I work across Peru, including the Cordillera Blanca and Cordillera Huayhuash out of Huaraz and the Amazon regions, and I travel internationally for projects anywhere rugged and beautiful.",
   },
   {
     question: "Do you shoot both photography and video?",
     answer:
-      "Yes. I shoot photo and video with a Sony system. Aerials are shot on the latest professional DJI drones.",
+      "Yes. I shoot both professional photography and video. On a single shoot I can deliver stills, film and aerials. I work with a Sony camera system, and aerials are shot on the latest professional DJI drones. I'm Part 107 certified and certified in Peru with the Dirección General de Aeronáutica Civil (DGAC), with 300+ hours of flight time. See drone cinematography.",
+    link: { text: "drone cinematography", href: "/services/drone-cinematography" },
   },
   {
     question: "Can you film athletes during a climb, a race or an expedition?",
     answer:
-      "Yes. I climb with the team and document the whole objective, from the approach to the summit and back down. See expedition and athlete documentation.",
+      "Yes. I'm an alpinist as well as a photographer and filmmaker. I can rope up, climb with the team (I lead WI4/M4 and can follow up to WI5/M6) and document the whole objective in stills, film and aerials, from the approach to the summit and back down if that is what's required. I've shot as high as 6,274 meters on Nevado Palcaraju in Peru's Cordillera Blanca, documented climbs on Nevado Verónica and Nevado Mariposa, and spent 9 days carrying all my gear on the Huayhuash Alpine Circuit. See expedition and athlete documentation.",
     link: { text: "expedition and athlete documentation", href: "/services/expedition-athlete-documentation" },
   },
   {
+    question: "Can I hire you to photograph my trek or climb in Peru?",
+    answer:
+      "Yes. I will come along on your trek, climb or day trip in Peru and photograph it. That covers single-day trips such as Pallay Punchu, Inti Punku, Maras and Palcoyo, multi-day treks such as Ausangate, Salkantay, Huayhuash and Ahobamba, and guided ascents in the Cusco ranges and the Cordillera Blanca, where I join your rope team. You receive professionally edited, high-resolution images in a private online gallery, and video and drone coverage can be added where permitted. See adventure photography.",
+    link: { text: "adventure photography", href: "/services/adventure-photography" },
+  },
+  {
+    question: "Can you fly a drone in Peru, including at Machu Picchu and in national parks?",
+    answer:
+      "Yes, where it's permitted. I'm certified to fly in Peru with the Dirección General de Aeronáutica Civil (DGAC) and Part 107 certified, with 300+ hours of flight time. Drone flights are restricted at Machu Picchu and other archaeological sites, and inside national parks and other protected areas. Those flights need prior authorization from the Ministry of Culture or SERNANP, and it isn't always granted. Tell me where you want to fly and I'll tell you what's possible. See drone cinematography.",
+    link: { text: "drone cinematography", href: "/services/drone-cinematography" },
+  },
+  {
+    question: "What is the best time of year to film or photograph in Peru?",
+    answer:
+      "For the Peruvian Andes, the dry season from May to September is the best time if you want to capture large, open landscapes. Skies are clearer and conditions are most stable for trekking, climbing and aerials in the Cusco ranges, the Cordillera Blanca and the Cordillera Huayhuash. April and October are shoulder months, with fewer people and more variable weather. These months offer moodier scenes and greener landscapes as compared to the golden colors of the dry season. The rainy season runs from about November to March and brings greener landscapes and dramatic cloud cover. This is a great time to get creative with your shooting locations and compositions. In the Amazon, the drier months from about May to October are the easiest to work in, and offer the safest conditions to travel on the rivers.",
+  },
+  {
+    question: "Which brands and publications have you worked with?",
+    answer:
+      "My clients include Stio, ALPS Mountaineering, Bozeman Ice Festival, Wyoming Ice Fest, Tushar Mountain Tours, Refugios Peru, Mace Movement Peru and Fitbanker, and my photography has been published in Backcountry Magazine.",
+  },
+  {
+    question: "How far in advance should I book a photographer or filmmaker in Peru?",
+    answer:
+      "For a personal trek, climb or day-trip shoot, get in touch at least two weeks ahead – the sooner, the more likely I will be available on your desired dates. My availability books up quickly for the months May to September. For brand productions, expeditions, larger projects and any work that needs a permit, contact me three months or more in advance. We need ample time to arrange permits, scout locations and organize local crew, depending on the size of the production.",
+  },
+  {
     question: "How do I start a project?",
-    answer: `Use the Start a project button, or email ${CONTACT.email} with what you're making, where, and roughly when.`,
+    answer: `Use the Start a project button, or email ${CONTACT.email} with what you're making, where, and roughly when. I reply within two business days, or as soon as I'm back if I'm out on an expedition. From there we agree the brief and deliverables, then plan locations, logistics and crew before the shoot. I work in English and Spanish.`,
     link: { text: "Start a project", href: "/contact" },
   },
 ];
