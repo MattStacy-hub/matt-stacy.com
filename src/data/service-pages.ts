@@ -125,7 +125,7 @@ export const EXPEDITION = {
 export const DRONE = {
   hero: HUAYHUASH_AERIAL,
   statement: "Capturing elevated perspectives",
-  body: "Professional aerial film and photography leveraging the latest DJI drone fleet for stand-out visuals for brand films, travel destinations, and expeditions. I am Part 107 certified with 300+ hours of flight time.",
+  body: "Professional aerial film and photography leveraging the latest DJI drone fleet for stand-out visuals for brand films, travel destinations, and expeditions. I am Part 107 certified and certified in Peru with the Dirección General de Aeronáutica Civil (DGAC), with 300+ hours of flight time.",
   usesHeading: "What I fly for",
   uses: [
     {
@@ -203,7 +203,7 @@ export const ADVENTURE = {
     },
     {
       name: "Multi-day trekking",
-      examples: "Ausangate, Salkantay, Huayhuash, Ancascocha",
+      examples: "Ausangate, Salkantay, Huayhuash, Ahobamba",
       text: "I will accompany you on your multi-day trek from beginning to end, from sunrise to sunset. This service can focus solely on photography, or you can enhance it by including video and drone coverage for a more dynamic visual story.",
       photo: {
         src: `${P}/cusco-region/nevado-ausangate/nevado-ausangate-7.webp`,
