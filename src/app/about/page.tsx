@@ -9,6 +9,7 @@ import { PostCard } from "@/components/blog/PostCard";
 import { JsonLd } from "@/components/seo/JsonLd";
 import {
   ABOUT_HERO,
+  ABOUT_BIO,
   FIELD_SHEET,
   INTRO_OPENER,
   PORTRAIT,
@@ -42,12 +43,25 @@ export default async function AboutPage() {
         <ServiceHero photo={ABOUT_HERO} heading="Matt Stacy" />
 
         {/*
-          The portrait and its two companions: the opener at the top of the
-          frame, the facts a producer checks first along its bottom edge.
+          On a phone: opener and bio, then the portrait, then the facts, so the
+          words come before a full screen of photo. From md up: the portrait on
+          the left, opener and bio at the top of the right column, the facts
+          along its bottom edge.
         */}
         <section className="px-gutter py-[clamp(64px,9vw,128px)]">
-          <div className="mx-auto grid max-w-[1320px] gap-[clamp(32px,6vw,96px)] md:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
-            <figure>
+          <div className="mx-auto grid max-w-[1320px] gap-x-[clamp(32px,6vw,96px)] gap-y-[clamp(32px,5vw,64px)] md:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] md:grid-rows-[auto_1fr]">
+            <div className="md:col-start-2">
+              <p className="font-display -mt-[0.18em] max-w-[20ch] text-[clamp(32px,4vw,56px)] leading-[1.15] tracking-[-0.015em] text-balance [font-variation-settings:'opsz'_96]">
+                {INTRO_OPENER}
+              </p>
+              <div className="mt-[clamp(24px,3vw,36px)] grid max-w-[56ch] gap-4 text-[18px] leading-relaxed">
+                {ABOUT_BIO.map((paragraph) => (
+                  <p key={paragraph.slice(0, 24)}>{paragraph}</p>
+                ))}
+              </div>
+            </div>
+            {/* Sticky from md up: the text column runs longer than the portrait, which keeps it beside the words. */}
+            <figure className="md:sticky md:top-28 md:col-start-1 md:row-span-2 md:row-start-1 md:self-start">
               <Image
                 src={PORTRAIT.src}
                 alt={PORTRAIT.alt}
@@ -57,23 +71,36 @@ export default async function AboutPage() {
                 className="aspect-[4/5] h-auto w-full object-cover object-[50%_35%]"
               />
             </figure>
-            <div className="flex flex-col justify-between gap-[clamp(40px,5vw,64px)]">
-              <p className="font-display -mt-[0.18em] max-w-[20ch] text-[clamp(32px,4vw,56px)] leading-[1.15] tracking-[-0.015em] text-balance [font-variation-settings:'opsz'_96]">
-                {INTRO_OPENER}
-              </p>
-
-              <dl className="grid border-t border-varnish sm:grid-cols-2">
-                {FIELD_SHEET.map((fact) => (
-                  <div
-                    key={fact.term}
-                    className="grid content-start gap-1.5 border-b border-bone py-5 sm:odd:pr-6 sm:even:border-l sm:even:pl-6"
-                  >
-                    <dt className="label opacity-70">{fact.term}</dt>
-                    <dd className="text-[18px] leading-snug font-semibold">{fact.value}</dd>
-                  </div>
-                ))}
-              </dl>
-            </div>
+            <dl className="grid self-end border-t border-varnish sm:grid-cols-2 md:col-start-2">
+              {FIELD_SHEET.map((fact) => (
+                <div
+                  key={fact.term}
+                  className="grid content-start gap-1.5 border-b border-bone py-5 sm:odd:pr-6 sm:even:border-l sm:even:pl-6"
+                >
+                  <dt className="label opacity-70">{fact.term}</dt>
+                  <dd className="text-[18px] leading-snug font-semibold">
+                    {Array.isArray(fact.value) ? (
+                      <ul className="grid list-disc gap-1 pl-5 marker:text-petroglyph">
+                        {fact.value.map((line) => (
+                          <li key={line}>{line}</li>
+                        ))}
+                      </ul>
+                    ) : fact.href ? (
+                      <a
+                        href={fact.href}
+                        target="_blank"
+                        rel="noopener"
+                        className="underline decoration-petroglyph underline-offset-4 hover:text-petroglyph"
+                      >
+                        {fact.value}
+                      </a>
+                    ) : (
+                      fact.value
+                    )}
+                  </dd>
+                </div>
+              ))}
+            </dl>
           </div>
         </section>
 

@@ -2,7 +2,10 @@ import Link from "next/link";
 import { CONTACT } from "@/data/site";
 
 interface ContactCtaProps {
-  /** A service slug: the contact form opens with that service selected. */
+  /**
+   * A project type from the contact form's list (a service slug, or
+   * "licensing-prints"): the form opens with it selected.
+   */
   service?: string;
 }
 

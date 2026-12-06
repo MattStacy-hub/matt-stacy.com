@@ -47,7 +47,7 @@ export default async function CollectionPage({ params }: Props) {
           { name: collection.title, path: `/portfolio/${collection.slug}` },
         ])}
       />
-      <SiteHeader />
+      <SiteHeader service={collection.inquiry} />
       <main>
         <section className="px-gutter pt-[clamp(120px,13vw,176px)] pb-[clamp(28px,4vw,48px)]">
           <div className="mx-auto max-w-[1600px]">
@@ -116,7 +116,7 @@ export default async function CollectionPage({ params }: Props) {
           </div>
         </nav>
 
-        <ContactCta />
+        <ContactCta service={collection.inquiry} />
       </main>
       <SiteFooter />
     </>

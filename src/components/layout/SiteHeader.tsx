@@ -14,8 +14,10 @@ interface SiteHeaderProps {
    */
   overHeroId?: string;
   /**
-   * The service this page is about. The header's contact links and the phone
-   * contact bar then open the form with it preselected (/contact?service=…).
+   * The project type this page is about: a service slug, or another value
+   * from the contact form's list such as "licensing-prints". The header's
+   * contact links and the phone contact bar then open the form with it
+   * preselected (/contact?service=…).
    */
   service?: string;
 }

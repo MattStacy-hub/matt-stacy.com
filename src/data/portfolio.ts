@@ -18,6 +18,11 @@ export interface PortfolioPhoto {
 export interface Collection {
   slug: string;
   title: string;
+  /**
+   * The project type the contact form opens with from this collection: a
+   * service slug, or "licensing-prints". Must be a PROJECT_TYPES value.
+   */
+  inquiry: string;
   seoTitle: string;
   seoDescription: string;
   /** In page order. The first is the collection's cover. */
@@ -116,6 +121,7 @@ export const COLLECTIONS: Collection[] = [
   {
     slug: "adventure",
     title: "Adventure",
+    inquiry: "adventure-photography",
     seoTitle: "Adventure Photography Portfolio: Mountaineering and Trekking",
     seoDescription:
       "Adventure photography from the Peruvian Andes and beyond: mountaineering, trekking and the camps between, by Matt Stacy.",
@@ -147,6 +153,7 @@ export const COLLECTIONS: Collection[] = [
   {
     slug: "extreme-sports",
     title: "Extreme Sports",
+    inquiry: "expedition-athlete-documentation",
     seoTitle: "Extreme Sports Photography: Ice Climbing, Splitboarding, Alpinism",
     seoDescription:
       "Extreme sports photography: ice climbing at WYO Ice Fest, splitboarding in Utah and alpine climbing in Peru, by Matt Stacy.",
@@ -169,6 +176,7 @@ export const COLLECTIONS: Collection[] = [
   {
     slug: "aerial-stills",
     title: "Aerial Stills",
+    inquiry: "drone-cinematography",
     seoTitle: "Aerial Drone Photography: Peru and Beyond",
     seoDescription:
       "Aerial drone photography of glaciers, ridges, rainforest rivers and forests in Peru and North America, by Matt Stacy.",
@@ -188,6 +196,7 @@ export const COLLECTIONS: Collection[] = [
   {
     slug: "huayhuash-trek",
     title: "Huayhuash Trek",
+    inquiry: "adventure-photography",
     seoTitle: "Cordillera Huayhuash Trek Photography, Peru",
     seoDescription:
       "Photographs from nine days on the Huayhuash Alpine Circuit in Peru: glacial lakes, high camps and the peaks of the Cordillera Huayhuash.",
@@ -217,6 +226,7 @@ export const COLLECTIONS: Collection[] = [
   {
     slug: "fine-art",
     title: "Fine Art",
+    inquiry: "licensing-prints",
     seoTitle: "Fine Art Mountain Photography",
     seoDescription:
       "Fine art mountain and night photography from Peru and North America, by Matt Stacy.",
@@ -241,6 +251,7 @@ export const COLLECTIONS: Collection[] = [
   {
     slug: "landscape",
     title: "Landscape",
+    inquiry: "licensing-prints",
     seoTitle: "Landscape Photography: Peruvian Andes and Beyond",
     seoDescription:
       "Landscape photography from the Peruvian Andes, Canada and the Pacific Northwest, by Matt Stacy.",
