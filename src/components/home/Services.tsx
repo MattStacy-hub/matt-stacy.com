@@ -20,7 +20,7 @@ export function Services() {
                 href={`/services/${service.slug}`}
                 className="mt-3.5 inline-block text-xs font-semibold tracking-[0.06em] text-petroglyph"
               >
-                Learn more →
+                Learn more
               </Link>
             )}
           </article>

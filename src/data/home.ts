@@ -224,7 +224,7 @@ export const FAQ: readonly FaqItem[] = [
   },
   {
     question: "How do I start a project?",
-    answer: `Use the Start a project button, or email ${CONTACT.email} with what you're making, where, and roughly when. I reply within two business days, or as soon as I'm back if I'm out on an expedition. From there we agree the brief and deliverables, then plan locations, logistics and crew before the shoot. I work in English and Spanish.`,
+    answer: `Use the Start a project button, or email ${CONTACT.email} explaining what you're working on, where it is taking place, and when. I reply within two business days, or as soon as I'm back if I'm out on an expedition. After the initial consultation, we'll agree on the scope and deliverables and plan locations, logistics, and additional crew if needed before the shoot. I work in English and Spanish.`,
     link: { text: "Start a project", href: "/contact" },
   },
   {
