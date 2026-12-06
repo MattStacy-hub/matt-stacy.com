@@ -57,12 +57,12 @@ export const FIELD_SHEET: Fact[] = [
       "Wilderness First Responder",
       "FAA Part 107 drone pilot",
       "DGAC commercial drone certification (Peru)",
+      "AIARE 1",
     ],
   },
-  { term: "Published in", value: "Backcountry Magazine, 2025 Photo Annual" },
   {
-    term: "Also",
-    value: "Founder of Andes Adventure Visuals: Guided photo trips, trekking, and mountaineering in Peru",
+    term: "Founder",
+    value: "Andes Adventure Visuals: Guided photo trips, trekking, and mountaineering in Peru",
     href: "https://www.andesadventurevisuals.com/?utm_source=matt-stacy.com&utm_medium=referral&utm_campaign=about",
   },
 ];
