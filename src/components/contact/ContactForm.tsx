@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useId, useRef, useState } from "react";
-import { CONTACT_PAGE, FIELD_LIMITS, PROJECT_TYPES } from "@/data/contact";
+import { BUDGET_RANGES, CONTACT_PAGE, FIELD_LIMITS, PROJECT_TYPES } from "@/data/contact";
 import { CONTACT } from "@/data/site";
 
 type Status = "idle" | "sending" | "sent" | "error";
@@ -10,14 +10,22 @@ const FIELD =
   "block w-full border border-varnish/25 bg-canvas px-4 py-3.5 text-[17px] leading-normal transition-colors placeholder:text-varnish/45 hover:border-varnish/50 focus:border-varnish focus:outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-petroglyph";
 const LABEL = "mb-2 block text-[15px] font-semibold";
 
+function Optional() {
+  return <span className="font-normal opacity-70"> (optional)</span>;
+}
+
 /**
- * Name, email, project type and the message, as on the current site. Arriving
+ * Name, email, project type and the message are required. Company, dates,
+ * location and budget are optional, so a first reply can be specific. Arriving
  * from a service page (?service=drone-cinematography) preselects that service.
  */
 export function ContactForm() {
   const id = useId();
   const [status, setStatus] = useState<Status>("idle");
   const [projectType, setProjectType] = useState("");
+  const [budget, setBudget] = useState("");
+  const [startDate, setStartDate] = useState("");
+  const [endDate, setEndDate] = useState("");
   const sentRef = useRef<HTMLDivElement>(null);
 
   // The form collapses to a short note once sent: bring it into view, so the
@@ -97,6 +105,20 @@ export function ContactForm() {
       </div>
 
       <div>
+        <label htmlFor={`${id}-company`} className={LABEL}>
+          Company or website
+          <Optional />
+        </label>
+        <input
+          id={`${id}-company`}
+          name="company"
+          autoComplete="organization"
+          maxLength={FIELD_LIMITS.company}
+          className={FIELD}
+        />
+      </div>
+
+      <div>
         <label htmlFor={`${id}-type`} className={LABEL}>
           Project type
         </label>
@@ -112,6 +134,83 @@ export function ContactForm() {
             {PROJECT_TYPES.map((type) => (
               <option key={type.value} value={type.value}>
                 {type.label}
+              </option>
+            ))}
+          </select>
+          <span
+            aria-hidden="true"
+            className="pointer-events-none absolute top-1/2 right-4 size-2.5 -translate-y-3/4 rotate-45 border-r-2 border-b-2 border-varnish"
+          />
+        </div>
+      </div>
+
+      <fieldset>
+        <legend className={LABEL}>
+          Dates
+          <Optional />
+        </legend>
+        <div className="grid gap-6 sm:grid-cols-2">
+          <div>
+            <label htmlFor={`${id}-start`} className="mb-2 block text-[14px] opacity-80">
+              From
+            </label>
+            <input
+              id={`${id}-start`}
+              name="startDate"
+              type="date"
+              value={startDate}
+              onChange={(event) => setStartDate(event.target.value)}
+              className={`${FIELD} min-h-[55.5px] ${startDate ? "" : "text-varnish/55"}`}
+            />
+          </div>
+          <div>
+            <label htmlFor={`${id}-end`} className="mb-2 block text-[14px] opacity-80">
+              To
+            </label>
+            <input
+              id={`${id}-end`}
+              name="endDate"
+              type="date"
+              min={startDate || undefined}
+              value={endDate}
+              onChange={(event) => setEndDate(event.target.value)}
+              className={`${FIELD} min-h-[55.5px] ${endDate ? "" : "text-varnish/55"}`}
+            />
+          </div>
+        </div>
+      </fieldset>
+
+      <div>
+        <label htmlFor={`${id}-location`} className={LABEL}>
+          Location
+          <Optional />
+        </label>
+        <input
+          id={`${id}-location`}
+          name="location"
+          placeholder="e.g. Cusco"
+          maxLength={FIELD_LIMITS.location}
+          className={FIELD}
+        />
+      </div>
+
+      <div>
+        <label htmlFor={`${id}-budget`} className={LABEL}>
+          Budget
+          <Optional />
+        </label>
+        <div className="relative">
+          <select
+            id={`${id}-budget`}
+            name="budget"
+            value={budget}
+            onChange={(event) => setBudget(event.target.value)}
+            className={`${FIELD} appearance-none pr-12 ${budget ? "" : "text-varnish/55"}`}
+          >
+            <option value="">Select a range</option>
+            {BUDGET_RANGES.map((range) => (
+              <option key={range.value} value={range.value}>
+                {range.label}
               </option>
             ))}
           </select>
@@ -150,10 +249,9 @@ export function ContactForm() {
         <button
           type="submit"
           disabled={status === "sending"}
-          className="label group inline-flex cursor-pointer gap-3 bg-petroglyph px-6.5 py-4 text-white disabled:cursor-wait disabled:opacity-70"
+          className="label inline-flex cursor-pointer bg-petroglyph px-6.5 py-4 text-white disabled:cursor-wait disabled:opacity-70"
         >
           {status === "sending" ? "Sending…" : "Send inquiry"}
-          <span aria-hidden="true" className="transition-transform group-hover:translate-x-1">→</span>
         </button>
         <p className="max-w-[44ch] text-[14px] leading-snug opacity-70">{CONTACT.replyTime}</p>
       </div>

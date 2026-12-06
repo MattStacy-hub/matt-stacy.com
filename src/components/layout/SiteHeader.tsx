@@ -13,14 +13,20 @@ interface SiteHeaderProps {
    * solid. Pages without a hero leave this out and get a solid header.
    */
   overHeroId?: string;
+  /**
+   * The service this page is about. The header's contact links and the phone
+   * contact bar then open the form with it preselected (/contact?service=…).
+   */
+  service?: string;
 }
 
 /** Delay before a hover-opened dropdown closes, so a diagonal move to it doesn't drop it. */
 const HOVER_CLOSE_MS = 150;
 
-export function SiteHeader({ overHeroId }: SiteHeaderProps) {
+export function SiteHeader({ overHeroId, service }: SiteHeaderProps) {
   const pathname = usePathname();
   const [overHero, setOverHero] = useState(Boolean(overHeroId));
+  const [atEnd, setAtEnd] = useState(false);
   const [servicesOpen, setServicesOpen] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
   const servicesRef = useRef<HTMLLIElement>(null);
@@ -41,6 +47,25 @@ export function SiteHeader({ overHeroId }: SiteHeaderProps) {
     observer.observe(hero);
     return () => observer.disconnect();
   }, [overHeroId]);
+
+  // The phone contact bar steps aside once the closing contact band or the
+  // footer is on screen: they carry the same button and the contact details.
+  useEffect(() => {
+    const targets = [document.getElementById("contact"), document.querySelector("footer")].filter(
+      (el): el is HTMLElement => el !== null,
+    );
+    if (targets.length === 0) return;
+    const visible = new Set<Element>();
+    const observer = new IntersectionObserver((entries) => {
+      for (const entry of entries) {
+        if (entry.isIntersecting) visible.add(entry.target);
+        else visible.delete(entry.target);
+      }
+      setAtEnd(visible.size > 0);
+    });
+    targets.forEach((el) => observer.observe(el));
+    return () => observer.disconnect();
+  }, [pathname]);
 
   // Escape closes whatever is open; a click elsewhere closes the dropdown.
   useEffect(() => {
@@ -96,6 +121,9 @@ export function SiteHeader({ overHeroId }: SiteHeaderProps) {
   const solid = !overHero;
   const isCurrent = (href: string) =>
     href === "/" ? pathname === "/" : pathname.startsWith(href);
+  const contactHref = (href: string) =>
+    href === "/contact" && service ? `/contact?service=${service}` : href;
+  const showBar = !overHero && !atEnd && !pathname.startsWith("/contact");
 
   return (
     <>
@@ -153,7 +181,7 @@ export function SiteHeader({ overHeroId }: SiteHeaderProps) {
               ) : (
                 <li key={item.label}>
                   <Link
-                    href={item.href}
+                    href={contactHref(item.href)}
                     aria-current={isCurrent(item.href) ? "page" : undefined}
                     className={
                       item.button
@@ -242,7 +270,7 @@ export function SiteHeader({ overHeroId }: SiteHeaderProps) {
                   </>
                 ) : (
                   <Link
-                    href={item.href}
+                    href={contactHref(item.href)}
                     onClick={() => setMenuOpen(false)}
                     aria-current={isCurrent(item.href) ? "page" : undefined}
                     className="block py-4 text-[26px] font-semibold tracking-[-0.01em]"
@@ -254,6 +282,23 @@ export function SiteHeader({ overHeroId }: SiteHeaderProps) {
             ))}
           </ul>
         </nav>
+      </div>
+
+      {/* Phones only: keeps the form one tap away while scrolling. */}
+      <div
+        inert={!showBar}
+        className={`fixed inset-x-0 bottom-0 z-40 bg-petroglyph transition-transform duration-300 motion-reduce:transition-none min-[901px]:hidden ${
+          showBar ? "translate-y-0" : "translate-y-full"
+        }`}
+        style={{ paddingBottom: "env(safe-area-inset-bottom, 0px)" }}
+      >
+        <Link
+          href={contactHref("/contact")}
+          className="label flex min-h-12 items-center justify-center gap-3 tracking-[0.26em] text-white"
+        >
+          Start a project
+          <span aria-hidden="true">→</span>
+        </Link>
       </div>
     </>
   );

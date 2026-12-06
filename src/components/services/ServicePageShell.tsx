@@ -35,7 +35,7 @@ export function ServicePageShell({
         ])}
       />
 
-      <SiteHeader overHeroId={SERVICE_HERO_ID} />
+      <SiteHeader overHeroId={SERVICE_HERO_ID} service={slug} />
       <main>
         <ServiceHero photo={hero} heading={service.heading} />
         {children}

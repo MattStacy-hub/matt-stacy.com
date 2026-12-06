@@ -23,7 +23,7 @@ export const CONTACT = {
     { region: "US", display: "+1 (847) 732-5383", tel: "+18477325383" },
   ],
   /** Shown beside the contact details. Update it when the calendar moves on. */
-  booking: "Currently booking 2026 & 2027 projects",
+  booking: "Currently booking 2027 projects",
   base: "Cusco, Peru",
   timezone: "UTC−5",
   replyTime:

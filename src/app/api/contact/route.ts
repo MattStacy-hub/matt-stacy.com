@@ -1,6 +1,6 @@
 import { NextResponse, type NextRequest } from "next/server";
 import nodemailer from "nodemailer";
-import { FIELD_LIMITS, projectTypeLabel } from "@/data/contact";
+import { budgetLabel, FIELD_LIMITS, projectTypeLabel } from "@/data/contact";
 import { CONTACT } from "@/data/site";
 import { escapeHtml } from "@/lib/html";
 
@@ -21,12 +21,36 @@ interface Inquiry {
   name?: unknown;
   email?: unknown;
   projectType?: unknown;
+  company?: unknown;
+  startDate?: unknown;
+  endDate?: unknown;
+  location?: unknown;
+  budget?: unknown;
   message?: unknown;
   /** Hidden from people. Only bots fill it in. */
   website?: unknown;
 }
 
 const text = (value: unknown) => (typeof value === "string" ? value.trim() : "");
+
+/** A real calendar date from a date picker (YYYY-MM-DD), or undefined. */
+function isoDate(value: unknown): Date | undefined {
+  const raw = text(value);
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(raw)) return undefined;
+  const date = new Date(`${raw}T00:00:00Z`);
+  return Number.isNaN(date.getTime()) || date.toISOString().slice(0, 10) !== raw ? undefined : date;
+}
+
+const formatDate = (date: Date) =>
+  date.toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
+
+/** "20 June 2027", "20 June 2027 to 5 July 2027", "From …", "Until …", or "Not given". */
+function dateRange(start: Date | undefined, end: Date | undefined): string {
+  if (start && end) return `${formatDate(start)} to ${formatDate(end)}`;
+  if (start) return `From ${formatDate(start)}`;
+  if (end) return `Until ${formatDate(end)}`;
+  return "Not given";
+}
 
 export async function POST(request: NextRequest) {
   const declaredLength = Number(request.headers.get("content-length"));
@@ -47,8 +71,15 @@ export async function POST(request: NextRequest) {
   const name = text(data.name);
   const email = text(data.email);
   const message = text(data.message);
-  // Resolved from our own list, so nothing posted reaches the Subject header.
+  const company = text(data.company);
+  // Anything that isn't a real date is dropped rather than refused; the fields are optional.
+  const startDate = isoDate(data.startDate);
+  let endDate = isoDate(data.endDate);
+  if (startDate && endDate && endDate < startDate) endDate = undefined;
+  const location = text(data.location);
+  // Resolved from our own lists, so nothing posted reaches the Subject header.
   const projectType = projectTypeLabel(text(data.projectType));
+  const budget = budgetLabel(text(data.budget));
 
   if (!name || !email || !message) {
     return NextResponse.json({ error: "Missing required fields" }, { status: 400 });
@@ -56,6 +87,8 @@ export async function POST(request: NextRequest) {
   if (
     name.length > FIELD_LIMITS.name ||
     email.length > FIELD_LIMITS.email ||
+    company.length > FIELD_LIMITS.company ||
+    location.length > FIELD_LIMITS.location ||
     message.length > FIELD_LIMITS.message
   ) {
     return NextResponse.json({ error: "A field is too long" }, { status: 400 });
@@ -81,6 +114,10 @@ export async function POST(request: NextRequest) {
     ["Name", name],
     ["Email", email],
     ["Project type", projectType ?? "Not given"],
+    ["Company or website", company || "Not given"],
+    ["Dates", dateRange(startDate, endDate)],
+    ["Location", location || "Not given"],
+    ["Budget", budget ?? "Not given"],
   ];
 
   const html = `<!doctype html>
