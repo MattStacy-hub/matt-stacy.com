@@ -6,12 +6,12 @@ export function Testimonial() {
     <section className="px-gutter py-[clamp(64px,9vw,128px)]">
       <figure className="reveal-up mx-auto grid max-w-[1000px] justify-items-center text-center">
         <Mark className="mb-[clamp(20px,3vw,32px)] h-16 text-petroglyph" />
-        <blockquote className="font-display text-[clamp(22px,2.4vw,32px)] leading-[1.4] tracking-[-0.01em] text-pretty [font-variation-settings:'opsz'_72]">
+        {/* Bold: overrides the light weight font-display sets. */}
+        <blockquote className="font-display text-[clamp(22px,2.4vw,32px)] font-bold! leading-[1.4] tracking-[-0.01em] text-pretty [font-variation-settings:'opsz'_72]">
           “{TESTIMONIAL.quote}”
         </blockquote>
-        <figcaption className="mt-8 grid gap-1">
-          <span className="text-[15px] font-semibold">{TESTIMONIAL.name}</span>
-          <span className="text-[14px] opacity-70">{TESTIMONIAL.role}</span>
+        <figcaption className="mt-8 text-[15px]">
+          <span className="font-semibold">{TESTIMONIAL.name}</span> – {TESTIMONIAL.role}
         </figcaption>
       </figure>
     </section>

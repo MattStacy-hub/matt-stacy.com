@@ -185,7 +185,7 @@ export interface FaqItem {
 /** Shown on the page and repeated, word for word, in the FAQPage structured data. */
 export const FAQ: readonly FaqItem[] = [
   {
-    question: "Can you arrange filming permits and local crew in Peru?",
+    question: "Can you arrange filming permits and local crews in Peru?",
     answer:
       "Yes. I arrange filming permits in Peru for protected areas and heritage sites: SERNANP authorization for national parks and other protected areas, and Ministry of Culture permission for archaeological sites. I also can assemble local crews, with guides, porters, drivers and assistants I work with regularly. Location scouting, transport, lodging and meals can be covered too. See brand and commercial production.",
     link: { text: "brand and commercial production", href: "/services/brand-commercial" },
@@ -215,7 +215,7 @@ export const FAQ: readonly FaqItem[] = [
   {
     question: "What is the best time of year to film or photograph in Peru?",
     answer:
-      "For the Peruvian Andes, the dry season from May to September is the best time if you want to capture large, open landscapes. Skies are clearer and conditions are most stable for trekking, climbing and aerials in the Cusco ranges, the Cordillera Blanca and the Cordillera Huayhuash. April and October are shoulder months, with fewer people and more variable weather. These months offer moodier scenes and greener landscapes as compared to the golden colors of the dry season. The rainy season runs from about November to March and brings greener landscapes and dramatic cloud cover. This is a great time to get creative with your shooting locations and compositions. In the Amazon, the drier months from about May to October are the easiest to work in, and offer the safest conditions to travel on the rivers.",
+      "For the Peruvian Andes, the dry season from May to September is the best time if you want to capture mountainous landscapes. Skies are typically clearer and conditions are most stable for trekking, climbing and aerials in Peru's mountain ranges, such as the Cordillera Blanca, the Cordillera Huayhuash and the Cusco ranges. April and October are shoulder months, with fewer people and more variable weather. These months offer moodier scenes and greener landscapes as compared to the golden colors of the dry season. The rainy season runs from about November to March and brings greener landscapes and dramatic cloud cover. This is a great time to get creative with your shooting locations and compositions. In the Amazon, the drier months from about May to October are the easiest to work in, and offer the safest conditions to travel on the rivers.",
   },
   {
     question: "Which brands and publications have you worked with?",
