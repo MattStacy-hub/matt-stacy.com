@@ -22,8 +22,18 @@ export const CONTACT = {
     { region: "Peru", display: "+51 973 137 403", tel: "+51973137403" },
     { region: "US", display: "+1 (847) 732-5383", tel: "+18477325383" },
   ],
-  /** Shown beside the contact details. Update it when the calendar moves on. */
-  booking: "Currently booking 2027 projects",
+  /**
+   * Shown on the contact page: the headline over a twelve-month bar. Update
+   * the year in the headline when the calendar moves on. busyFrom and busyTo
+   * are months (1 to 12): those months are blocked in red and bracketed with
+   * busyNote.
+   */
+  booking: {
+    headline: "Book your 2027 project today",
+    busyFrom: 5,
+    busyTo: 9,
+    busyNote: "booking up fast",
+  },
   base: "Cusco, Peru",
   timezone: "UTC−5",
   replyTime:

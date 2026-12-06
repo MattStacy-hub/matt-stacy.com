@@ -72,7 +72,8 @@ export async function POST(request: NextRequest) {
   const email = text(data.email);
   const message = text(data.message);
   const company = text(data.company);
-  // Anything that isn't a real date is dropped rather than refused; the fields are optional.
+  // The start date is required (checked below); an end date that isn't real,
+  // or falls before the start, is dropped rather than refused.
   const startDate = isoDate(data.startDate);
   let endDate = isoDate(data.endDate);
   if (startDate && endDate && endDate < startDate) endDate = undefined;
@@ -81,7 +82,7 @@ export async function POST(request: NextRequest) {
   const projectType = projectTypeLabel(text(data.projectType));
   const budget = budgetLabel(text(data.budget));
 
-  if (!name || !email || !message) {
+  if (!name || !email || !message || !startDate || !location || !budget) {
     return NextResponse.json({ error: "Missing required fields" }, { status: 400 });
   }
   if (
@@ -115,9 +116,9 @@ export async function POST(request: NextRequest) {
     ["Email", email],
     ["Project type", projectType ?? "Not given"],
     ["Company or website", company || "Not given"],
-    ["Dates", dateRange(startDate, endDate)],
-    ["Location", location || "Not given"],
-    ["Budget", budget ?? "Not given"],
+    ["Approximate dates", dateRange(startDate, endDate)],
+    ["Shoot location", location],
+    ["Budget", budget],
   ];
 
   const html = `<!doctype html>

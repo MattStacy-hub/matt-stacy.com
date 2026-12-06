@@ -15,8 +15,9 @@ function Optional() {
 }
 
 /**
- * Name, email, project type and the message are required. Company, dates,
- * location and budget are optional, so a first reply can be specific. Arriving
+ * Name, email, a start date, shoot location, budget and the message are
+ * required, so a first reply can be specific. Company and the end date are
+ * optional; budget offers "Not sure yet". Arriving
  * from a service page (?service=drone-cinematography) preselects that service.
  */
 export function ContactForm() {
@@ -145,10 +146,7 @@ export function ContactForm() {
       </div>
 
       <fieldset>
-        <legend className={LABEL}>
-          Dates
-          <Optional />
-        </legend>
+        <legend className={LABEL}>Approximate dates</legend>
         <div className="grid gap-6 sm:grid-cols-2">
           <div>
             <label htmlFor={`${id}-start`} className="mb-2 block text-[14px] opacity-80">
@@ -158,6 +156,7 @@ export function ContactForm() {
               id={`${id}-start`}
               name="startDate"
               type="date"
+              required
               value={startDate}
               onChange={(event) => setStartDate(event.target.value)}
               className={`${FIELD} min-h-[55.5px] ${startDate ? "" : "text-varnish/55"}`}
@@ -166,6 +165,7 @@ export function ContactForm() {
           <div>
             <label htmlFor={`${id}-end`} className="mb-2 block text-[14px] opacity-80">
               To
+              <Optional />
             </label>
             <input
               id={`${id}-end`}
@@ -182,12 +182,12 @@ export function ContactForm() {
 
       <div>
         <label htmlFor={`${id}-location`} className={LABEL}>
-          Location
-          <Optional />
+          Shoot location
         </label>
         <input
           id={`${id}-location`}
           name="location"
+          required
           placeholder="e.g. Cusco"
           maxLength={FIELD_LIMITS.location}
           className={FIELD}
@@ -197,12 +197,12 @@ export function ContactForm() {
       <div>
         <label htmlFor={`${id}-budget`} className={LABEL}>
           Budget
-          <Optional />
         </label>
         <div className="relative">
           <select
             id={`${id}-budget`}
             name="budget"
+            required
             value={budget}
             onChange={(event) => setBudget(event.target.value)}
             className={`${FIELD} appearance-none pr-12 ${budget ? "" : "text-varnish/55"}`}

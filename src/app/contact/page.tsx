@@ -1,6 +1,7 @@
 import Image from "next/image";
 import { SiteHeader } from "@/components/layout/SiteHeader";
 import { SiteFooter } from "@/components/layout/SiteFooter";
+import { BookingYear } from "@/components/contact/BookingYear";
 import { ContactForm } from "@/components/contact/ContactForm";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { CONTACT_PAGE } from "@/data/contact";
@@ -41,14 +42,10 @@ export default function ContactPage() {
           */}
           <div className="mx-auto grid max-w-[1320px] items-start gap-x-[clamp(48px,7vw,112px)] gap-y-[clamp(36px,5vw,56px)] md:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] md:grid-rows-[auto_1fr]">
             <div className="md:col-start-1">
-              <h1 className="heading-page mb-6">
+              <h1 className="heading-page mb-8">
                 {CONTACT_PAGE.heading}
               </h1>
-              <p className="mb-6 max-w-[34ch] text-[17px]">{CONTACT_PAGE.lead}</p>
-              <p className="flex items-center gap-2.5 text-[15px] font-semibold">
-                <span aria-hidden="true" className="size-2 rounded-full bg-petroglyph" />
-                {CONTACT.booking}
-              </p>
+              <BookingYear />
             </div>
 
             <div className="md:col-start-2 md:row-span-2 md:row-start-1 md:pt-3">

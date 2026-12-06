@@ -3,7 +3,6 @@ import { SERVICES } from "./services";
 /** Copy for the contact page, from the current site. */
 export const CONTACT_PAGE = {
   heading: "Let's collaborate.",
-  lead: "Expeditions, brand campaigns, athlete documentation. Tell me what you're planning.",
   messageLabel: "Tell me about it",
   messageHint: "What you're making, and what you need from me.",
   sentHeading: "Thanks, it's on its way.",

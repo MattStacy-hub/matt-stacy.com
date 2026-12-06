@@ -55,9 +55,9 @@ export const FIELD_SHEET: Fact[] = [
     term: "Certifications",
     value: [
       "Wilderness First Responder",
+      "AIARE 1",
       "FAA Part 107 drone pilot",
       "DGAC commercial drone certification (Peru)",
-      "AIARE 1",
     ],
   },
   {

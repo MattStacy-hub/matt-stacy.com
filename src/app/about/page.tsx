@@ -116,10 +116,9 @@ export default async function AboutPage() {
             <div className="flex flex-wrap gap-3">
               <Link
                 href="/contact"
-                className="label group inline-flex gap-3 bg-petroglyph px-6.5 py-4 text-white"
+                className="label inline-flex bg-petroglyph px-6.5 py-4 text-white"
               >
                 Work with me
-                <span aria-hidden="true" className="transition-transform group-hover:translate-x-1">→</span>
               </Link>
               <Link
                 href="/portfolio"

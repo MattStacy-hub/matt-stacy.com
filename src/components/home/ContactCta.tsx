@@ -20,10 +20,9 @@ export function ContactCta({ service }: ContactCtaProps) {
           </h2>
           <Link
             href={service ? `/contact?service=${service}` : "/contact"}
-            className="label group mt-8 inline-flex gap-3 bg-petroglyph px-6.5 py-4 text-white"
+            className="label mt-8 inline-flex bg-petroglyph px-6.5 py-4 text-white"
           >
             Start a project
-            <span aria-hidden="true" className="transition-transform group-hover:translate-x-1">→</span>
           </Link>
         </div>
         <dl className="grid grid-cols-[auto_1fr] items-baseline gap-x-7 gap-y-3.5">
