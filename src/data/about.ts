@@ -54,9 +54,9 @@ export const FIELD_SHEET: Fact[] = [
   {
     term: "Certifications",
     value: [
-      "Wilderness First Responder (NOLS, 2025)",
+      "Wilderness First Responder",
       "FAA Part 107 drone pilot",
-      "DGAC drone certification, Peru · 300+ flight hours",
+      "DGAC commercial drone certification (Peru)",
     ],
   },
   { term: "Published in", value: "Backcountry Magazine, 2025 Photo Annual" },
